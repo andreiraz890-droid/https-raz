@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Andrei Raz — Computer Engineering student portfolio.">
+  <title>Andrei Raz | Computer Engineering Portfolio</title>
+  <style>
+    :root {
+      --bg: #08111f;
+      --panel: #101d31;
+      --panel2: #14243b;
+      --text: #edf4ff;
+      --muted: #a9bad2;
+      --blue: #64a9ff;
+      --cyan: #6de0e6;
+      --line: rgba(170, 200, 240, .16);
+      --shadow: 0 20px 55px rgba(0,0,0,.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at 80% 5%, rgba(47,117,202,.18), transparent 28rem), var(--bg);
+      color: var(--text); line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(16px);
+      background: rgba(8,17,31,.82); border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .logo { font-weight: 850; letter-spacing: .08em; font-size: 1.05rem; }
+    .logo span { color: var(--blue); }
+    .nav-links { display: flex; gap: 24px; list-style: none; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover, .nav-links a:focus { color: var(--cyan); }
+    .menu-btn { display: none; border: 1px solid var(--line); background: var(--panel); color: var(--text); border-radius: 10px; padding: 8px 12px; }
+    .hero { min-height: 650px; display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 55px; padding: 85px 0; }
+    .eyebrow { color: var(--cyan); text-transform: uppercase; letter-spacing: .19em; font-weight: 750; font-size: .76rem; }
+    h1 { font-size: clamp(3rem, 8vw, 5.8rem); line-height: .98; letter-spacing: -.055em; margin: 18px 0; }
+    h1 span { color: var(--blue); }
+    .hero h2 { color: #c9d9ef; font-size: clamp(1.05rem, 2vw, 1.35rem); font-weight: 550; }
+    .lead { color: var(--muted); max-width: 620px; margin: 22px 0 30px; font-size: 1.04rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 11px; font-weight: 750; border: 1px solid var(--line); transition: .2s; }
+    .btn.primary { background: linear-gradient(115deg, #3989e8, #5cb7dc); color: #071321; border: 0; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(59,143,222,.2); }
+    .visual { min-height: 350px; display: grid; place-items: center; position: relative; }
+    .orb { width: min(310px, 75vw); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #284f78, #12243b 58%, #0a1423); border: 1px solid rgba(111,183,255,.35); box-shadow: 0 0 90px rgba(60,145,230,.18), inset 0 0 50px rgba(85,169,255,.1); }
+    .chip { width: 145px; height: 145px; border: 2px solid var(--blue); border-radius: 24px; display: grid; place-items: center; color: var(--cyan); font-size: 4rem; transform: rotate(-8deg); box-shadow: 0 0 35px rgba(100,169,255,.18); }
+    .orbit { position: absolute; width: 370px; height: 190px; border: 1px solid rgba(109,224,230,.35); border-radius: 50%; transform: rotate(-28deg); }
+    section { padding: 82px 0; }
+    .section-head { margin-bottom: 32px; }
+    .section-head p { color: var(--cyan); font-size: .75rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    h2.section-title { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.04em; margin-top: 5px; }
+    .section-desc { color: var(--muted); max-width: 680px; margin-top: 9px; }
+    .grid { display: grid; gap: 18px; }
+    .two { grid-template-columns: repeat(2, 1fr); }
+    .three { grid-template-columns: repeat(3, 1fr); }
+    .card { background: linear-gradient(145deg, rgba(20,36,59,.96), rgba(13,27,45,.96)); border: 1px solid var(--line); border-radius: 18px; padding: 25px; box-shadow: var(--shadow); }
+    .card h3 { font-size: 1.12rem; margin: 8px 0; }
+    .card p, .card li { color: var(--muted); }
+    .icon { color: var(--cyan); font-size: 1.55rem; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+    .tag { padding: 6px 11px; border-radius: 99px; border: 1px solid rgba(100,169,255,.25); background: rgba(100,169,255,.08); color: #c8e1ff; font-size: .8rem; }
+    .skill { margin: 17px 0; }
+    .skill-top { display: flex; justify-content: space-between; color: #dce9f9; font-size: .93rem; margin-bottom: 8px; }
+    .bar { height: 7px; border-radius: 20px; background: #263951; overflow: hidden; }
+    .bar span { display: block; height: 100%; width: var(--w); background: linear-gradient(90deg, var(--blue), var(--cyan)); border-radius: inherit; }
+    .project { overflow: hidden; padding: 0; }
+    .project-art { min-height: 180px; display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #24527c, #10233b 70%); font-size: 4.4rem; color: #8bd8ed; }
+    .project-body { padding: 24px; }
+    .project-body p { color: var(--muted); }
+    .timeline { border-left: 2px solid rgba(100,169,255,.45); padding-left: 23px; margin-left: 8px; }
+    .timeline-item { position: relative; padding: 0 0 25px; }
+    .timeline-item::before { content: ""; position: absolute; left: -31px; top: 7px; width: 13px; height: 13px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 5px rgba(109,224,230,.12); }
+    .timeline-item small { color: var(--cyan); text-transform: uppercase; letter-spacing: .1em; }
+    .contact-card { display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .88rem; }
+    footer .container { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; gap: 10px; padding: 65px 0 35px; }
+      .visual { min-height: 300px; }
+      .three { grid-template-columns: repeat(2, 1fr); }
+      .contact-card { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 620px) {
+      .menu-btn { display: inline-block; }
+      .nav-links { display: none; position: absolute; top: 71px; left: 0; right: 0; padding: 18px 22px 22px; background: #0c192b; border-bottom: 1px solid var(--line); flex-direction: column; gap: 14px; }
+      .nav-links.open { display: flex; }
+      .two, .three { grid-template-columns: 1fr; }
+      section { padding: 62px 0; }
+      .orbit { width: 300px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container" aria-label="Main navigation">
+      <a class="logo" href="#home">AR<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu ☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li><li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li>
+        <li><a href="#achievements">Achievements</a></li><li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero" id="home">
+        <div>
+          <p class="eyebrow">Computer Engineering Student · Portfolio 2026</p>
+          <h1>ANDREI<br><span>RAZ.</span></h1>
+          <h2>Curious mind. Technical thinker. Future innovator.</h2>
+          <p class="lead">I am a Bachelor of Science in Computer Engineering student interested in programming, electronics, embedded systems, and creating technology that solves real-world problems.</p>
+          <div class="actions">
+            <a class="btn primary" href="#projects">Explore My Projects ↗</a>
+            <a class="btn" href="#contact">Get in Touch</a>
+          </div>
+        </div>
+        <div class="visual" aria-label="Computer chip illustration">
+          <div class="orbit"></div><div class="orb"><div class="chip">⌘</div></div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="section-head"><p>01 / Introduction</p><h2 class="section-title">About Me</h2>
+          <div class="section-desc">A little about who I am, what I enjoy, and the direction I'm working toward.</div></div>
+        <div class="grid two">
+          <article class="card"><div class="icon">✦</div><h3>Hello, I'm Andrei.</h3>
+            <p>I am pursuing a Bachelor of Science in Computer Engineering. I enjoy discovering how hardware and software work together, learning new technical concepts, and turning ideas into practical projects.</p>
+            <p style="margin-top:12px">I value curiosity, continuous learning, teamwork, and careful problem-solving. I aim to grow my skills through hands-on activities and meaningful projects.</p></article>
+          <article class="card"><div class="icon">◎</div><h3>What motivates me</h3>
+            <p>I'm motivated by the challenge of understanding how things work and finding ways to make them better. My interests include microcontrollers, computer hardware, electronics, and software development.</p>
+            <div class="tag-row"><span class="tag">Technology</span><span class="tag">Innovation</span><span class="tag">Learning</span><span class="tag">Problem-solving</span></div></article>
+        </div>
+      </section>
+
+      <section id="education">
+        <div class="section-head"><p>02 / Learning journey</p><h2 class="section-title">Education</h2>
+          <div class="section-desc">My academic foundation and areas of study.</div></div>
+        <div class="card timeline">
+          <div class="timeline-item"><small>Current · College</small><h3>Bachelor of Science in Computer Engineering</h3>
+            <p>Developing foundational knowledge in computer systems, programming, electronics, and circuit analysis.</p></div>
+          <div class="timeline-item"><small>Areas of study</small><h3>Core learning interests</h3>
+            <p>Computer programming · Electrical circuits · Digital electronics · Computer hardware · Embedded systems · Microcontroller applications</p></div>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="section-head"><p>03 / Capabilities</p><h2 class="section-title">Skills</h2>
+          <div class="section-desc">Technical and personal skills I am developing through coursework and hands-on practice.</div></div>
+        <div class="grid two">
+          <article class="card"><h3>Technical Skills</h3>
+            <div class="skill"><div class="skill-top"><span>Arduino & Microcontrollers</span><span>Learning</span></div><div class="bar"><span style="--w:62%"></span></div></div>
+            <div class="skill"><div class="skill-top"><span>C / C++ Fundamentals</span><span>Learning</span></div><div class="bar"><span style="--w:55%"></span></div></div>
+            <div class="skill"><div class="skill-top"><span>Basic Circuit Analysis</span><span>Learning</span></div><div class="bar"><span style="--w:65%"></span></div></div>
+            <div class="skill"><div class="skill-top"><span>Hardware Troubleshooting</span><span>Developing</span></div><div class="bar"><span style="--w:52%"></span></div></div>
+            <p style="font-size:.78rem;margin-top:14px">Progress bars are illustrative and can be adjusted to reflect your actual experience.</p>
+          </article>
+          <article class="card"><h3>Personal Skills</h3><div class="tag-row">
+            <span class="tag">Problem-solving</span><span class="tag">Critical thinking</span><span class="tag">Creativity</span><span class="tag">Adaptability</span><span class="tag">Teamwork</span><span class="tag">Time management</span><span class="tag">Willingness to learn</span>
+          </div></article>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="section-head"><p>04 / Practical work</p><h2 class="section-title">Featured Project</h2>
+          <div class="section-desc">A project that connects programming, electronics, and a practical everyday need.</div></div>
+        <article class="card project">
+          <div class="project-art" aria-hidden="true">⌁ ◉ ⌁</div>
+          <div class="project-body"><span class="tag">Academic / Arduino Project</span><h3>Arduino-Based Medicine Reminder System</h3>
+            <p>A prototype designed to remind users of scheduled medication times using an Arduino Uno, a real-time clock, an LCD, LED indicators, and a buzzer.</p>
+            <div class="tag-row"><span class="tag">Arduino Uno</span><span class="tag">DS3231 RTC</span><span class="tag">20×4 I2C LCD</span><span class="tag">LED Indicators</span><span class="tag">Buzzer</span><span class="tag">C/C++</span></div>
+            <p style="margin-top:16px"><strong style="color:#edf4ff">Goal:</strong> Demonstrate how an embedded system can provide scheduled audible reminders through programmed time settings.</p>
+          </div>
+        </article>
+      </section>
+
+      <section id="achievements">
+        <div class="section-head"><p>05 / Milestones</p><h2 class="section-title">Achievements</h2>
+          <div class="section-desc">Learning milestones and experiences that contribute to my development.</div></div>
+        <div class="grid three">
+          <article class="card"><div class="icon">⌁</div><h3>Project Development</h3><p>Working on an Arduino-based reminder system as an application of embedded systems concepts.</p></article>
+          <article class="card"><div class="icon">▦</div><h3>Technical Coursework</h3><p>Building foundational understanding of electrical circuits, Ohm's Law, and Kirchhoff's Laws.</p></article>
+          <article class="card"><div class="icon">↗</div><h3>Continuous Learning</h3><p>Practicing programming, electronics, and troubleshooting to strengthen practical skills.</p></article>
+        </div>
+        <p style="color:var(--muted);font-size:.85rem;margin-top:15px">Add verified awards, certificates, school activities, and competition results here as you earn them.</p>
+      </section>
+
+      <section id="contact">
+        <div class="section-head"><p>06 / Let's connect</p><h2 class="section-title">Contact</h2>
+          <div class="section-desc">Have a project idea, learning opportunity, or collaboration in mind? I'd be glad to connect.</div></div>
+        <div class="card contact-card">
+          <div><h3 style="font-size:1.4rem">Let's build something meaningful.</h3><p style="color:var(--muted);margin-top:7px">Reach out through the contact details below.</p>
+            <div class="contact-links">
+              <!-- Replace the placeholders below with your real contact details. -->
+              <a class="btn primary" href="mailto:your.email@example.com">✉ Email Me</a>
+              <a class="btn" href="#home">↑ Back to Top</a>
+            </div>
+          </div>
+          <div style="color:var(--muted);font-size:.94rem">
+            <p><strong style="color:var(--text)">Name:</strong> Andrei Raz</p>
+            <p><strong style="color:var(--text)">Course:</strong> BS Computer Engineering</p>
+            <p><strong style="color:var(--text)">Email:</strong> your.email@example.com</p>
+            <p><strong style="color:var(--text)">Location:</strong> Add your city / country</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer><div class="container"><span>© <span id="year"></span> Andrei Raz. All rights reserved.</span><span>Designed with curiosity and code.</span></div></footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
